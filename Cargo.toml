@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.105"
 backdrop-blur-egui = { version = "0.2.0", features = ["grab-pass"] }
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 eframe = { version = "0.34.0", default-features = false, features = [
     "glow",
     "x11",

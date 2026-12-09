@@ -11,8 +11,8 @@ use backdrop_blur_egui::{
     BlurRadius, CornerRadius, GrabPassRenderer, Presence, RepaintPolicy, Surface, Tint,
 };
 use egui::{
-    Area, CentralPanel, Color32, CursorIcon, Id, Image, Order, Stroke, StrokeKind, ViewportCommand,
-    pos2, vec2,
+    Align2, Area, CentralPanel, Color32, CursorIcon, FontId, Id, Image, Order, Stroke, StrokeKind,
+    ViewportCommand, pos2, vec2,
 };
 
 use crate::{
@@ -75,9 +75,16 @@ impl eframe::App for Launcher {
             .shrink2(vec2(0.0, 10.0));
 
         Area::new(Id::new("ui_elements"))
-            .fixed_pos(pos2(225.0, 600.0))
             .order(Order::Foreground)
             .show(ui.ctx(), |ui| {
+                ui.painter().text(
+                    pos2(40.0, 40.0),
+                    Align2::LEFT_TOP,
+                    chrono::Local::now().format("%H:%M:%S"),
+                    FontId::proportional(42.0),
+                    Color32::from_white_alpha(225),
+                );
+
                 ui.scope_builder(
                     egui::UiBuilder::new().max_rect(card_rect.shrink(10.0)),
                     |ui| {
