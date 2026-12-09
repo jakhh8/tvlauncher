@@ -1,0 +1,16 @@
+[package]
+name = "tvlauncher"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+backdrop-blur-egui = { version = "0.2.0", features = ["grab-pass"] }
+eframe = { version = "0.34.0", default-features = false, features = [
+    "glow",
+    "x11",
+] }
+egui = "0.34.0"
+egui_extras = { version = "0.34.0", features = ["all_loaders"] }
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
